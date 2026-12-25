@@ -1,0 +1,3 @@
+# Scripts com CRLF falham em Linux, WSL e containers.
+.specify/scripts/bash/*.sh text eol=lf
+install.sh text eol=lf

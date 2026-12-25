@@ -1,0 +1,74 @@
+openapi: 3.1.0
+info: { title: Task API, version: 1.0.0 }
+paths:
+  /tasks:
+    get:
+      operationId: listTasks
+      responses:
+        "200":
+          description: Tasks, newest first
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Task" } }
+    post:
+      operationId: createTask
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [title]
+              properties:
+                title: { type: string, description: Trimmed before checking the 1-120 character limit }
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "422":
+          description: Invalid title
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+  /tasks/{id}:
+    patch:
+      operationId: updateTask
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [completed]
+              properties:
+                completed: { type: boolean }
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Task" }
+        "404":
+          description: Task not found
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
+components:
+  schemas:
+    Task:
+      type: object
+      required: [id, title, completed, created_at]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        completed: { type: boolean }
+        created_at: { type: string, format: date-time }
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string, examples: [invalid_title] }
