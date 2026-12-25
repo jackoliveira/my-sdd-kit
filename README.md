@@ -72,7 +72,7 @@ Se a ideia ainda está vaga, comece com `/grill-me` (só conversa) ou `/grill-wi
 | Regras de todos os comandos | `.specify/memory/kit-rules.md` |
 | Formato dos documentos | `.specify/templates/` |
 | O que um comando faz | `.claude/skills/sdd-<nome>/SKILL.md` |
-| Stacks oferecidas | `.specify/stacks/` (padrão: [Rust + React](.specify/stacks/rust-react.md)) |
+| Stacks oferecidas | `.specify/stacks/` (padrão: [Rust + React](.specify/stacks/rust-react.md); também [Rust + Next.js](.specify/stacks/rust-nextjs.md)) |
 | Plugins | `.claude/settings.json` |
 
 Para criar um comando, adicione `.claude/skills/<nome>/SKILL.md`:
