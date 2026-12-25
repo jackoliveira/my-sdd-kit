@@ -12,7 +12,7 @@ Baseado no [mathsant/sdd-kit](https://github.com/mathsant/sdd-kit) e no [github/
 cp .specify/templates/agent-file-template.md CLAUDE.md
 ```
 
-Depois, apague `examples/` e `install.sh` e troque este README pelo do seu projeto. Mantenha `NOTICE.md` e os avisos de `LICENSE`.
+Depois, apague `examples/`, `install.sh` e `setup-machine.sh` e troque este README pelo do seu projeto. Mantenha `NOTICE.md` e os avisos de `LICENSE`.
 
 **Projeto existente** (precisa ser um repositório git):
 
@@ -94,6 +94,16 @@ Para atualizar as skills de terceiros, rode `.specify/scripts/bash/sync-skills.s
 ## Requisitos
 
 `git`, `bash` e Claude Code. Projetos com a stack padrão também precisam de Rust, Node.js e PostgreSQL (ou Docker).
+
+Para preparar um Ubuntu, inclusive no WSL2:
+
+```bash
+./setup-machine.sh rust      # Rust e sqlx-cli, sem sudo
+./setup-machine.sh docker    # Docker e Compose, pede a senha
+./setup-machine.sh check     # mostra o que está pronto
+```
+
+O script põe seu usuário no grupo `docker`, o que na prática dá poder de root nesta máquina.
 
 ## Licença
 
